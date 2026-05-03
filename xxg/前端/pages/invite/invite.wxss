@@ -1,0 +1,272 @@
+.container {
+  padding: 24rpx;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #7B8CDE 0%, #f5f6fa 300rpx);
+}
+
+/* 邀请卡片 */
+.invite-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 8rpx 30rpx rgba(123, 140, 222, 0.2);
+  margin-bottom: 24rpx;
+}
+
+.invite-header {
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.invite-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.invite-desc {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.invite-code-box {
+  background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.code-label {
+  display: block;
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 12rpx;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.code-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #7B8CDE;
+  letter-spacing: 4rpx;
+}
+
+.copy-btn {
+  background: #7B8CDE;
+  color: #fff;
+  padding: 12rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+
+.copy-btn:active {
+  opacity: 0.8;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 50rpx;
+  height: 96rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.share-icon {
+  font-size: 36rpx;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #7B8CDE;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #eee;
+}
+
+/* 规则卡片 */
+.rules-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.rules-header {
+  margin-bottom: 24rpx;
+}
+
+.rules-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rule-num {
+  width: 40rpx;
+  height: 40rpx;
+  background: linear-gradient(135deg, #7B8CDE 0%, #667eea 100%);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.rule-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 记录卡片 */
+.record-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.record-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.refresh-btn {
+  font-size: 26rpx;
+  color: #7B8CDE;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.record-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+}
+
+.record-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.record-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-points {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff9500;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #ccc;
+}

@@ -1,0 +1,123 @@
+<scroll-view class="container" scroll-y enhanced show-scrollbar="{{false}}">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots="{{banners.length > 1}}" autoplay circular interval="4000" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-item="{{item}}">
+      <image class="banner-image" src="{{item.image_url}}" mode="aspectFill"></image>
+    </swiper-item>
+    <swiper-item wx:if="{{banners.length === 0}}">
+      <view class="banner-default">
+        <text class="banner-default-text">👟 运动记录助手</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告栏 -->
+  <view class="notice-bar">
+    <view class="notice-tag">公告</view>
+    <swiper class="notice-swiper" vertical autoplay circular interval="3000">
+      <swiper-item wx:for="{{notices}}" wx:key="index">
+        <text class="notice-text">{{item}}</text>
+      </swiper-item>
+    </swiper>
+    <text class="notice-arrow">›</text>
+  </view>
+
+  <!-- 运动记录表单 -->
+  <view class="form card">
+    <view class="form-header">
+      <view class="form-title-box">
+        <text class="form-title">运动记录</text>
+        <text class="form-subtitle">快速更新您的运动数据</text>
+      </view>
+      <view class="cost-badge {{isVip && !reviewMode ? 'vip' : ''}}">
+        <text wx:if="{{isVip && !reviewMode}}">👑 免费</text>
+        <text wx:else>{{costPoints}} 积分</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="input-label">账号</text>
+      <view class="input-wrapper">
+        <text class="input-icon">📱</text>
+        <input class="input" placeholder="请输入账号" value="{{account}}" bindinput="onAccountInput" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="input-label">密码</text>
+      <view class="input-wrapper">
+        <text class="input-icon">🔒</text>
+        <input class="input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="input-label">步数</text>
+      <view class="input-wrapper">
+        <text class="input-icon">👟</text>
+        <input class="input" type="number" placeholder="请输入运动步数" value="{{steps}}" bindinput="onStepsInput" />
+      </view>
+    </view>
+
+    <view class="steps-presets">
+      <text class="preset-label">快捷选择</text>
+      <view class="preset-buttons">
+        <view class="preset-btn {{steps == '8888' ? 'active' : ''}}" bindtap="setSteps" data-steps="8888">8888</view>
+        <view class="preset-btn {{steps == '10000' ? 'active' : ''}}" bindtap="setSteps" data-steps="10000">10000</view>
+        <view class="preset-btn {{steps == '20000' ? 'active' : ''}}" bindtap="setSteps" data-steps="20000">20000</view>
+        <view class="preset-btn {{steps == '30000' ? 'active' : ''}}" bindtap="setSteps" data-steps="30000">30000</view>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="submit-btn" bindtap="onSubmit" loading="{{loading}}">
+        <text class="submit-icon" wx:if="{{!loading}}"></text>
+        <text>{{loading ? '提交中...' : '立即更新'}}</text>
+      </button>
+      <view class="history-btn" bindtap="showHistoryModal">
+        <text class="history-btn-icon">📋</text>
+        <text>历史</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用教程 -->
+  <view class="tutorial-link" bindtap="openTutorial" wx:if="{{tutorialUrl && tutorialUrl.length > 0}}">
+    <text class="tutorial-icon">📖</text>
+    <text class="tutorial-text">使用教程</text>
+    <text class="tutorial-arrow">›</text>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">温馨提示：请确保账号密码正确，修改后数据将同步更新</text>
+  </view>
+</scroll-view>
+
+<!-- 历史记录弹窗 -->
+<view class="modal-mask" wx:if="{{showHistory}}" bindtap="hideHistoryModal"></view>
+<view class="modal-content" wx:if="{{showHistory}}">
+  <view class="modal-header">
+    <text class="modal-title">📋 历史记录</text>
+    <text class="modal-close" bindtap="hideHistoryModal">×</text>
+  </view>
+  <view class="modal-body">
+    <view wx:if="{{historyList.length > 0}}">
+      <view class="history-modal-item" wx:for="{{historyList}}" wx:key="account" bindtap="fillFromHistory" data-item="{{item}}">
+        <view class="history-modal-info">
+          <text class="history-modal-account">{{item.account}}</text>
+          <text class="history-modal-steps">{{item.steps}} 步</text>
+        </view>
+        <text class="history-modal-use">使用</text>
+      </view>
+    </view>
+    <view class="history-empty" wx:else>
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无历史记录</text>
+    </view>
+  </view>
+  <view class="modal-footer" wx:if="{{historyList.length > 0}}">
+    <text class="clear-all-btn" bindtap="clearHistory">清空全部</text>
+  </view>
+</view>

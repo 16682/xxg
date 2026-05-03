@@ -1,0 +1,445 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #7B8CDE 0%, #E8EAFF 30%, #F5F7FA 100%);
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 非VIP提示 */
+.not-vip-tip {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  margin-top: 60rpx;
+  box-shadow: 0 8rpx 32rpx rgba(123, 140, 222, 0.15);
+}
+
+.tip-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.tip-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.tip-desc {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 32rpx;
+}
+
+.tip-features {
+  text-align: left;
+  background: #f8f9fc;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.feature-item {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 2;
+}
+
+.vip-btn {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #fff;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  padding: 24rpx 60rpx;
+}
+
+/* 顶部信息卡片 */
+.header-card {
+  background: linear-gradient(135deg, #7B8CDE 0%, #9BA8E8 100%);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(123, 140, 222, 0.3);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.header-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4rpx;
+}
+
+.header-right {
+  text-align: center;
+}
+
+.task-count {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.task-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+}
+
+/* 任务区域 */
+.task-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.refresh-btn {
+  padding: 8rpx 16rpx;
+}
+
+.refresh-icon {
+  font-size: 32rpx;
+}
+
+/* 加载和空状态 */
+.loading-box, .empty-box {
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* 任务列表 */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.task-item {
+  background: #f8f9fc;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.task-item.disabled {
+  opacity: 0.6;
+}
+
+.task-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+}
+
+.task-left {
+  flex: 1;
+}
+
+.task-account {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.task-info {
+  display: flex;
+  gap: 16rpx;
+}
+
+.task-steps {
+  font-size: 24rpx;
+  color: #7B8CDE;
+  background: rgba(123, 140, 222, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.task-time {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.task-status-row {
+  margin-top: 8rpx;
+}
+
+.last-execute {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.task-right {
+  display: flex;
+  align-items: center;
+}
+
+.task-switch {
+  transform: scale(0.8);
+}
+
+.task-actions {
+  display: flex;
+  border-top: 1rpx solid #eee;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx;
+  font-size: 26rpx;
+}
+
+.action-btn.edit {
+  color: #7B8CDE;
+  border-right: 1rpx solid #eee;
+}
+
+.action-btn.delete {
+  color: #ff4d4f;
+}
+
+/* 添加按钮 */
+.add-btn-wrapper {
+  margin-bottom: 24rpx;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #7B8CDE 0%, #9BA8E8 100%);
+  color: #fff;
+  border: none;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx;
+  font-size: 30rpx;
+}
+
+.add-icon {
+  font-size: 36rpx;
+  margin-right: 8rpx;
+}
+
+/* 使用说明 */
+.tips-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.tips-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.tip-item {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.modal-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  background: #fff;
+  border-radius: 24rpx;
+  z-index: 101;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  padding: 0 16rpx;
+}
+
+.modal-body {
+  padding: 28rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: #f8f9fc;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-input.disabled {
+  color: #999;
+  background: #eee;
+}
+
+.form-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80rpx;
+  background: #f8f9fc;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.quick-steps {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.quick-btn {
+  padding: 8rpx 20rpx;
+  background: #f0f2ff;
+  color: #7B8CDE;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #eee;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 30rpx;
+  border: none;
+  border-radius: 0;
+  background: #fff;
+}
+
+.modal-btn.cancel {
+  color: #666;
+  border-right: 1rpx solid #eee;
+}
+
+.modal-btn.confirm {
+  color: #7B8CDE;
+  font-weight: bold;
+}

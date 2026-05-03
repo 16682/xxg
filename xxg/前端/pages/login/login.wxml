@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="header">
+    <view class="logo-box">
+      <text class="logo-icon">👟</text>
+    </view>
+    <text class="title">运动记录助手</text>
+    <text class="subtitle">让运动管理更简单</text>
+  </view>
+
+  <view class="form card">
+    <view class="avatar-section">
+      <text class="section-label">选择头像</text>
+      <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <view class="avatar-tip">点击选择头像</view>
+      </button>
+    </view>
+
+    <view class="form-item">
+      <text class="input-label">设置昵称</text>
+      <view class="input-box">
+        <text class="input-icon">👤</text>
+        <input type="nickname" class="input" placeholder="请输入昵称" value="{{nickname}}" bindinput="onNicknameInput" />
+      </view>
+    </view>
+
+    <button class="login-btn btn-primary" bindtap="onLogin" loading="{{loading}}">
+      {{loading ? '完成并进入' : '开始使用'}}
+    </button>
+    
+    <navigator url="/pages/index/index" open-type="switchTab" class="skip-link">
+      <text class="skip-text">暂不登录，先看看</text>
+    </navigator>
+
+    <view class="tips">
+      <text class="tip-text">• 首次登录赠送100积分</text>
+      <text class="tip-text">• 头像和昵称可选填，使用功能时再完善</text>
+    </view>
+  </view>
+
+  <view class="features">
+    <view class="feature-item">
+      <text class="feature-icon">⚡</text>
+      <text class="feature-text">快速修改</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-icon">🎁</text>
+      <text class="feature-text">积分奖励</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-icon">👑</text>
+      <text class="feature-text">VIP特权</text>
+    </view>
+  </view>
+</view>

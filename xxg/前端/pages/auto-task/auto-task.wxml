@@ -1,0 +1,199 @@
+<view class="container">
+  <!-- 非VIP提示 -->
+  <view class="not-vip-tip" wx:if="{{!isVip}}">
+    <view class="tip-icon">👑</view>
+    <view class="tip-title">VIP专属功能</view>
+    <view class="tip-desc">开通VIP后可使用自动更新功能</view>
+    <view class="tip-features">
+      <view class="feature-item">✓ 每天自动更新运动记录</view>
+      <view class="feature-item">✓ 自定义执行时间</view>
+      <view class="feature-item">✓ 最多添加5个账号</view>
+      <view class="feature-item">✓ 无需手动操作</view>
+    </view>
+    <button class="vip-btn" bindtap="goToVip">立即开通VIP</button>
+  </view>
+
+  <!-- VIP用户内容 -->
+  <view class="vip-content" wx:else>
+    <!-- 顶部信息 -->
+    <view class="header-card">
+      <view class="header-left">
+        <text class="header-icon">⚡</text>
+        <view class="header-info">
+          <text class="header-title">自动更新</text>
+          <text class="header-desc">VIP到期：{{vipExpireDate}}</text>
+        </view>
+      </view>
+      <view class="header-right">
+        <text class="task-count">{{tasks.length}}/5</text>
+        <text class="task-label">任务数</text>
+      </view>
+    </view>
+
+    <!-- 任务列表 -->
+    <view class="task-section">
+      <view class="section-header">
+        <text class="section-title">任务列表</text>
+        <view class="refresh-btn" bindtap="onRefresh">
+          <text class="refresh-icon">🔄</text>
+        </view>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="loading-box" wx:if="{{loading}}">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-box" wx:elif="{{tasks.length === 0}}">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无自动任务</text>
+        <text class="empty-tip">点击下方按钮添加</text>
+      </view>
+
+      <!-- 任务列表 -->
+      <view class="task-list" wx:else>
+        <view class="task-item {{task.status === 0 ? 'disabled' : ''}}" 
+              wx:for="{{tasks}}" wx:key="id" wx:for-item="task">
+          <view class="task-main" bindtap="editTask" data-task="{{task}}">
+            <view class="task-left">
+              <view class="task-account">{{task.account}}</view>
+              <view class="task-info">
+                <text class="task-steps">{{task.steps}}步</text>
+                <text class="task-time">每天 {{task.execute_time}}</text>
+              </view>
+              <view class="task-status-row" wx:if="{{task.last_execute}}">
+                <text class="last-execute">上次执行：{{task.last_execute}}</text>
+              </view>
+            </view>
+            <view class="task-right">
+              <switch class="task-switch" 
+                      checked="{{task.status === 1}}" 
+                      bindchange="toggleTaskStatus"
+                      data-task="{{task}}"
+                      catchtap=""/>
+            </view>
+          </view>
+          <view class="task-actions">
+            <view class="action-btn edit" bindtap="editTask" data-task="{{task}}">
+              <text>编辑</text>
+            </view>
+            <view class="action-btn delete" bindtap="deleteTask" data-task="{{task}}">
+              <text>删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加按钮 -->
+    <view class="add-btn-wrapper" wx:if="{{tasks.length < 5}}">
+      <button class="add-btn" bindtap="showAddTask">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加自动任务</text>
+      </button>
+    </view>
+
+    <!-- 使用说明 -->
+    <view class="tips-card">
+      <view class="tips-title">📌 使用说明</view>
+      <view class="tips-list">
+        <text class="tip-item">1. 添加账号密码和步数，设置执行时间</text>
+        <text class="tip-item">2. 系统会在设定时间自动更新运动记录</text>
+        <text class="tip-item">3. 每个账号每天只执行一次</text>
+        <text class="tip-item">4. VIP到期后自动任务将暂停</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加任务弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddModal}}" bindtap="hideAddModal"></view>
+  <view class="modal-content" wx:if="{{showAddModal}}">
+    <view class="modal-header">
+      <text class="modal-title">添加自动任务</text>
+      <text class="modal-close" bindtap="hideAddModal">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">账号</text>
+        <input class="form-input" placeholder="请输入账号" 
+               value="{{formAccount}}" bindinput="onAccountInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">密码</text>
+        <input class="form-input" type="password" placeholder="请输入密码" 
+               value="{{formPassword}}" bindinput="onPasswordInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">步数</text>
+        <input class="form-input" type="number" placeholder="1000-100000" 
+               value="{{formSteps}}" bindinput="onStepsInput"/>
+        <view class="quick-steps">
+          <text class="quick-btn" bindtap="setQuickSteps" data-steps="8888">8888</text>
+          <text class="quick-btn" bindtap="setQuickSteps" data-steps="10000">10000</text>
+          <text class="quick-btn" bindtap="setQuickSteps" data-steps="20000">20000</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">执行时间</text>
+        <picker mode="selector" range="{{timeArray}}" value="{{timeIndex}}" bindchange="onTimeChange">
+          <view class="form-picker">
+            <text>{{formTime}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="hideAddModal">取消</button>
+      <button class="modal-btn confirm" bindtap="submitAddTask">添加</button>
+    </view>
+  </view>
+
+  <!-- 编辑任务弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="hideEditModal"></view>
+  <view class="modal-content" wx:if="{{showEditModal}}">
+    <view class="modal-header">
+      <text class="modal-title">编辑任务</text>
+      <text class="modal-close" bindtap="hideEditModal">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">账号</text>
+        <input class="form-input disabled" disabled value="{{formAccount}}"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">新密码</text>
+        <input class="form-input" type="password" placeholder="不修改请留空" 
+               value="{{formPassword}}" bindinput="onPasswordInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">步数</text>
+        <input class="form-input" type="number" placeholder="1000-100000" 
+               value="{{formSteps}}" bindinput="onStepsInput"/>
+        <view class="quick-steps">
+          <text class="quick-btn" bindtap="setQuickSteps" data-steps="8888">8888</text>
+          <text class="quick-btn" bindtap="setQuickSteps" data-steps="10000">10000</text>
+          <text class="quick-btn" bindtap="setQuickSteps" data-steps="20000">20000</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">执行时间</text>
+        <picker mode="selector" range="{{timeArray}}" value="{{timeIndex}}" bindchange="onTimeChange">
+          <view class="form-picker">
+            <text>{{formTime}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">状态</text>
+        <switch checked="{{formStatus}}" bindchange="onStatusChange"/>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="hideEditModal">取消</button>
+      <button class="modal-btn confirm" bindtap="submitEditTask">保存</button>
+    </view>
+  </view>
+</view>

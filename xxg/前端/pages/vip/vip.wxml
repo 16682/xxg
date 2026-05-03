@@ -1,0 +1,141 @@
+<view class="container">
+  <!-- VIP头部 -->
+  <view class="vip-header">
+    <text class="vip-title">👑 VIP会员</text>
+    <text class="vip-subtitle">使用积分或卡密兑换会员</text>
+    <view class="current-points">
+      <text class="points-text">当前积分：</text>
+      <text class="points-num">{{points}}</text>
+    </view>
+  </view>
+
+  <!-- 卡密兑换入口 -->
+  <view class="card-exchange card" bindtap="showCardModal">
+    <view class="card-exchange-left">
+      <text class="card-icon">🎫</text>
+      <view class="card-info">
+        <text class="card-title">卡密兑换</text>
+        <text class="card-desc">使用卡密兑换积分或VIP</text>
+      </view>
+    </view>
+    <text class="card-arrow">›</text>
+  </view>
+
+  <!-- VIP特权 -->
+  <view class="privileges card">
+    <text class="section-title">会员特权</text>
+    <view class="privilege-list">
+      <view class="privilege-item">
+        <text class="privilege-icon">🆓</text>
+        <view class="privilege-info">
+          <text class="privilege-title">免费修改</text>
+          <text class="privilege-desc">修改运动记录不消耗积分</text>
+        </view>
+      </view>
+      <view class="privilege-item">
+        <text class="privilege-icon">⏰</text>
+        <view class="privilege-info">
+          <text class="privilege-title">定时任务</text>
+          <text class="privilege-desc">设置每天自动执行修改</text>
+        </view>
+      </view>
+      <view class="privilege-item">
+        <text class="privilege-icon">📱</text>
+        <view class="privilege-info">
+          <text class="privilege-title">多账号管理</text>
+          <text class="privilege-desc">支持添加多个账号自动执行</text>
+        </view>
+      </view>
+      <view class="privilege-item">
+        <text class="privilege-icon">👑</text>
+        <view class="privilege-info">
+          <text class="privilege-title">专属标识</text>
+          <text class="privilege-desc">尊贵VIP会员身份标识</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- VIP套餐 -->
+  <view class="packages">
+    <text class="section-title">选择套餐</text>
+    <view class="package-list">
+      <view wx:for="{{packages}}" wx:key="id" class="package-item {{item.is_recommended ? 'hot' : ''}} {{selectedPackage === item.id ? 'selected' : ''}}" bindtap="selectPackage" data-package="{{item.id}}">
+        <view class="hot-tag" wx:if="{{item.is_recommended}}">推荐</view>
+        <view class="package-header">
+          <text class="package-icon">{{item.icon || '👑'}}</text>
+          <text class="package-name">{{item.name}}</text>
+          <text class="package-badge" wx:if="{{selectedPackage === item.id}}">✓</text>
+        </view>
+        <text class="package-price">{{item.price}}积分</text>
+        <text class="package-desc">{{item.days}}天有效期</text>
+        <text class="package-tip" wx:if="{{item.description}}">{{item.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 获取积分方式 -->
+  <view class="points-earn card">
+    <text class="section-title">获取积分</text>
+    <view class="earn-list">
+      <view class="earn-item">
+        <view class="earn-left">
+          <text class="earn-icon">📅</text>
+          <view class="earn-info">
+            <text class="earn-title">每日签到</text>
+            <text class="earn-desc">每天签到领取积分</text>
+          </view>
+        </view>
+        <text class="earn-points">+{{rewards.sign_points}}</text>
+      </view>
+      <view class="earn-item">
+        <view class="earn-left">
+          <text class="earn-icon">📺</text>
+          <view class="earn-info">
+            <text class="earn-title">观看广告</text>
+            <text class="earn-desc">观看完整广告获得积分</text>
+          </view>
+        </view>
+        <text class="earn-points">+{{rewards.ad_points}}</text>
+      </view>
+      <view class="earn-item">
+        <view class="earn-left">
+          <text class="earn-icon">👥</text>
+          <view class="earn-info">
+            <text class="earn-title">邀请好友</text>
+            <text class="earn-desc">好友注册并使用</text>
+          </view>
+        </view>
+        <text class="earn-points">+{{rewards.invite_points}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兑换按钮 -->
+  <view class="buy-section" wx:if="{{selectedPackage > 0}}">
+    <button class="buy-btn btn-vip" bindtap="exchangeVip">立即兑换VIP</button>
+  </view>
+</view>
+
+<!-- 卡密兑换弹窗 -->
+<view class="modal-mask" wx:if="{{showCardModal}}" bindtap="hideCardModal"></view>
+<view class="modal-content" wx:if="{{showCardModal}}">
+  <view class="modal-header">
+    <text class="modal-title">🎫 卡密兑换</text>
+    <text class="modal-close" bindtap="hideCardModal">×</text>
+  </view>
+  <view class="modal-body">
+    <view class="card-input-box">
+      <input class="card-input" placeholder="请输入卡密" value="{{cardNo}}" bindinput="onCardInput" maxlength="32" />
+      <view class="card-paste" bindtap="pasteCard">粘贴</view>
+    </view>
+    <view class="card-tips">
+      <text class="tip-item">• 卡密不区分大小写</text>
+      <text class="tip-item">• 积分卡可兑换积分</text>
+      <text class="tip-item">• VIP卡可兑换会员天数</text>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="exchange-card-btn" bindtap="exchangeCard" loading="{{cardLoading}}">{{cardLoading ? '兑换中...' : '立即兑换'}}</button>
+  </view>
+</view>
